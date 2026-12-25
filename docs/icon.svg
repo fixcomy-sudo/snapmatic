@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sl-bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ed4829"/>
+      <stop offset=".2" stop-color="#ee5b28"/>
+      <stop offset=".45" stop-color="#f07f28"/>
+      <stop offset=".7" stop-color="#f3a92c"/>
+      <stop offset=".9" stop-color="#f8ca33"/>
+      <stop offset="1" stop-color="#fbdc38"/>
+    </linearGradient>
+    <radialGradient id="sl-g1" cx=".93" cy=".06" r=".55">
+      <stop offset="0" stop-color="#ffe24a" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#ffd63c" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ffd63c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sl-g2" cx=".03" cy=".92" r=".5">
+      <stop offset="0" stop-color="#ed5321" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ed5321" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#f38a2a"/>
+  <rect width="1024" height="1024" fill="url(#sl-bg)"/>
+  <rect width="1024" height="1024" fill="url(#sl-g1)"/>
+  <rect width="1024" height="1024" fill="url(#sl-g2)"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M352 191H829L746 276L832 362V690C832 760 752 832 670 832H192L277 745V743L191 658V360C191 266 256 191 352 191ZM340 276H746V676C746 720 718 746 674 746H277V344C277 316 320 276 340 276Z"/>
+  <path fill="#ffffff" d="M512 679C504 679 497 676 490 668L346 522C336 510 326 492 326 466C326 414 370 377 412 377C444 377 472 392 492 422C497 430 504 437 512 441C520 437 527 430 531 422C551 392 578 377 611 377C653 377 697 414 697 466C697 492 687 510 677 522L534 668C527 676 520 679 512 679Z"/>
+</svg>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; font-src 'self' data:; connect-src 'self' https: wss:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self' blob:" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#f7f8f9" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Snapmatic" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="Snapmatic — соцсеть без серверов. Nostr + WebTorrent: фото, видео, лайки, комментарии и оранжевые галочки Snapmatic." />
+    <title>Snapmatic</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <style>html,body{background:#f7f8f9;height:100%;margin:0}body{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}.boot-screen{z-index:9999;color:#14181f;background:#f7f8f9;flex-direction:column;justify-content:center;align-items:center;gap:18px;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}.boot-logo{flex-direction:column;align-items:center;gap:14px;display:flex}.boot-logo svg{border-radius:21px;width:78px;height:78px;display:block;box-shadow:0 14px 30px -12px #e268188c}.boot-logo strong{letter-spacing:-.03em;font-size:25px;font-weight:800}.boot-logo span{color:#7c8595;margin-top:-8px;font-size:13.5px}.boot-spinner{border:2.5px solid #e2e5eb;border-top-color:#f08a24;border-radius:50%;width:24px;height:24px;animation:.8s linear infinite bs}@keyframes bs{to{transform:rotate(360deg)}}html[data-theme=dark],html[data-theme=dark] body{background:#0d1117}html[data-theme=dark] .boot-screen{color:#f2f4f7;background:#0d1117}html[data-theme=dark] .boot-logo span{color:#8b94a3}html[data-theme=dark] .boot-spinner{border-color:#f08a24 #232a35 #232a35}</style>
+    <script type="module" crossorigin src="./assets/app.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot-screen">
+        <div class="boot-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">
+            <defs>
+              <linearGradient id="bl-bg" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#ed4829"/><stop offset=".2" stop-color="#ee5b28"/><stop offset=".45" stop-color="#f07f28"/><stop offset=".7" stop-color="#f3a92c"/><stop offset=".9" stop-color="#f8ca33"/><stop offset="1" stop-color="#fbdc38"/>
+              </linearGradient>
+              <radialGradient id="bl-g1" cx=".93" cy=".06" r=".55">
+                <stop offset="0" stop-color="#ffe24a" stop-opacity=".75"/><stop offset=".55" stop-color="#ffd63c" stop-opacity=".3"/><stop offset="1" stop-color="#ffd63c" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="bl-g2" cx=".03" cy=".92" r=".5">
+                <stop offset="0" stop-color="#ed5321" stop-opacity=".5"/><stop offset="1" stop-color="#ed5321" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1024" height="1024" fill="#f38a2a"/>
+            <rect width="1024" height="1024" fill="url(#bl-bg)"/>
+            <rect width="1024" height="1024" fill="url(#bl-g1)"/>
+            <rect width="1024" height="1024" fill="url(#bl-g2)"/>
+            <path fill="#fff" fill-rule="evenodd" d="M352 191H829L746 276L832 362V690C832 760 752 832 670 832H192L277 745V743L191 658V360C191 266 256 191 352 191ZM340 276H746V676C746 720 718 746 674 746H277V344C277 316 320 276 340 276Z"/>
+            <path fill="#fff" d="M512 679C504 679 497 676 490 668L346 522C336 510 326 492 326 466C326 414 370 377 412 377C444 377 472 392 492 422C497 430 504 437 512 441C520 437 527 430 531 422C551 392 578 377 611 377C653 377 697 414 697 466C697 492 687 510 677 522L534 668C527 676 520 679 512 679Z"/>
+          </svg>
+          <strong>Snapmatic</strong>
+          <span>Соцсеть без серверов</span>
+        </div>
+        <div class="boot-spinner"></div>
+      </div>
+    </div>
+    <div id="modal-root"></div>
+    <div id="call-root"></div>
+    <div id="toast-root" aria-live="polite"></div>
+    <noscript>Для работы Snapmatic нужен включённый JavaScript. / JavaScript is required to run Snapmatic.</noscript>
+  </body>
+</html>

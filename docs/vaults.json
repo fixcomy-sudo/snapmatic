@@ -1,0 +1,12 @@
+{
+  "vaults": [
+    {
+      "username": "Jason",
+      "aliases": ["Jason", "snapmatic_admin"],
+      "displayName": "Jason",
+      "about": "Jay",
+      "pubkey": "70bd67c80d0ccd853f2f93c422037f5c906a4e9132b1167fe2e60e082f7974e3",
+      "ncryptsec": "ncryptsec1qg80e4hkdwf0nfhlwyy30pvr6f7zwne7y272eerfdh8w98kv4pqywx89ad53d4vy5qysy0sacx7zzuy8zxg38md579wfxzcvyv984rqwz3u70scrc5569f0cy8qju2gcv7w8xwah7xs5exxm4cz78rys"
+    }
+  ]
+}

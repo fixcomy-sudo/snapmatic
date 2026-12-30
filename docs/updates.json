@@ -1,0 +1,14 @@
+{
+  "version": "1.4.1",
+  "url": "https://cdn.jsdelivr.net/gh/fixcomy-sudo/snapmatic@main/docs/pulse-shell.svg",
+  "notes": {
+    "ru": "Новое в 1.4.1: в профиле теперь видно количество подписчиков — рядом с публикациями, подписками и лайками, у себя и у других пользователей. Для сетей, где GitHub Pages недоступен (в том числе в России), добавлено зеркало на jsDelivr: ссылка на сайт и файлы обновлений теперь ведут через него, а Service Worker обновляется мимо кэша. Всё из 1.4.0 сохранено: Relay Pulse / Relay Mesh 100, Pulse Lite / Pulse Web / Pulse iOS, звонки без шумоподавления и АРУ (48 кГц, стерео, Opus до 510 кбит/с), ringtone.mp3, «Принять»/«Отклонить» на экране блокировки, RU/EN.",
+    "en": "New in 1.4.1: profiles now show the follower count next to posts, following and likes — for your own profile and for other users. For networks where GitHub Pages is blocked (including Russia), a jsDelivr mirror is added: the website and update downloads now go through it, and the Service Worker updates bypass HTTP cache. Everything from 1.4.0 is kept: Relay Pulse / Relay Mesh 100, Pulse Lite / Pulse Web / Pulse iOS, calls without noise suppression or AGC (48 kHz, stereo, Opus up to 510 kbps), ringtone.mp3, Accept/Decline on the lock screen, RU/EN."
+  },
+  "android": {
+    "url": "https://cdn.jsdelivr.net/gh/fixcomy-sudo/snapmatic@main/docs/downloads/Snapmatic-1.4.1.apk"
+  },
+  "ios": {
+    "url": "https://cdn.jsdelivr.net/gh/fixcomy-sudo/snapmatic@main/docs/downloads/Snapmatic-1.4.1-unsigned.ipa"
+  }
+}

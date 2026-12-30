@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Snapmatic">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0d1117; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  </style>
+  <rect width="1000" height="620" fill="#0d1117"/>
+  <g transform="translate(500 250)">
+    <rect x="-52" y="-52" width="104" height="104" rx="26" fill="#f38a2a"/>
+    <path d="M-30 -24 H-12 L-6 -34 H8 L14 -24 H30 A6 6 0 0 1 36 -18 V24 A6 6 0 0 1 30 30 H-30 A6 6 0 0 1 -36 24 V-18 A6 6 0 0 1 -30 -24 Z" fill="#fff"/>
+    <circle cx="0" cy="4" r="15" fill="#f38a2a"/>
+    <circle cx="0" cy="4" r="9" fill="#fff"/>
+    <text x="0" y="104" text-anchor="middle" fill="#f2f4f7" font-size="40" font-weight="800" letter-spacing="-1">Snapmatic</text>
+    <text x="0" y="136" text-anchor="middle" fill="#8b94a3" font-size="17">Соцсеть без серверов</text>
+    <circle cx="0" cy="190" r="15" fill="none" stroke="#2a323e" stroke-width="4"/>
+    <path d="M0 175 A15 15 0 0 1 15 190" fill="none" stroke="#f08a24" stroke-width="4" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 190" to="360 0 190" dur="0.9s" repeatCount="indefinite"/>
+    </path>
+    <text id="status" x="0" y="238" text-anchor="middle" fill="#8b94a3" font-size="14">Запуск…</text>
+  </g>
+  <script type="application/ecmascript"><![CDATA[
+    (function () {
+      var statusEl = document.getElementById('status');
+      function say(t) { try { statusEl.textContent = t; } catch (e) {} }
+      function go() {
+        // После активации Service Worker отдаёт index.html как text/html
+        // (jsDelivr сам отдаёт .html только как text/plain).
+        var search = location.search || '';
+        var hash = location.hash || '';
+        location.replace('./index.html' + search + hash);
+      }
+      if (!('serviceWorker' in navigator)) {
+        say('Браузер не поддерживает Service Worker — откройте index.html напрямую.');
+        return;
+      }
+      function waitControlled() {
+        return new Promise(function (resolve) {
+          if (navigator.serviceWorker.controller) { resolve(true); return; }
+          var done = false;
+          function fin(v) { if (done) return; done = true; resolve(v); }
+          try { navigator.serviceWorker.addEventListener('controllerchange', function () { fin(true); }); } catch (e) {}
+          setTimeout(function () { fin(!!navigator.serviceWorker.controller); }, 2500);
+        });
+      }
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(function () {
+        return navigator.serviceWorker.ready;
+      }).then(function () {
+        say('Проверяем связь…');
+        return waitControlled();
+      }).then(function (controlled) {
+        if (!controlled) {
+          // Service Worker активировался, но ещё не взял страницу под контроль —
+          // ждём событие controllerchange ещё немного, потом открываем.
+          return waitControlled();
+        }
+        return true;
+      }).then(function (controlled) {
+        if (!controlled) {
+          say('Не удалось включить зеркало. Обновите страницу или откройте сайт через VPN.');
+          return;
+        }
+        say('Открываем Snapmatic…');
+        try { go(); } catch (e) { say('Ошибка перехода: ' + (e && e.message ? e.message : e)); }
+      }).catch(function (err) {
+        say('Не удалось запустить: ' + (err && err.message ? err.message : err));
+      });
+    })();
+  ]]></script>
+</svg>
